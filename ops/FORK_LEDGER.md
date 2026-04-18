@@ -87,13 +87,34 @@ incompatibility, not an issuer-code defect.
    `BPL_JVM_THREAD_COUNT=50` to bypass memory-calculator detection. Does NOT
    fix the SIGSEGV (helper still runs); included only for completeness.
 
-## Next Operator Artifacts To Record
+## Closure Conditions for `witnessops/arm64-runtime`
 
-- [ ] reachable endpoint (`https://localhost/pid-issuer/.well-known/openid-credential-issuer`)
-- [ ] wallet issuance test result (Android emulator)
-- [ ] env / cert deltas required for emulator reachability
-- [ ] signed tag policy on `origin/main` mirror commits
-- [ ] protected branch rule on `origin/main`
+Concrete probes (not narrative). All five must hold before any "verified locally"
+label may be applied:
+
+1. **Container liveness**
+   `docker compose ps pid-issuer` → STATUS contains `Up` (not `Exited`).
+2. **Endpoint reachability — liveness**
+   `curl -sk -o /dev/null -w '%{http_code}\n' https://localhost/pid-issuer/actuator/health`
+   → `200`, body JSON contains `"status":"UP"`.
+3. **Application execution — issuer-functional**
+   `curl -sk https://localhost/pid-issuer/.well-known/openid-credential-issuer`
+   → `200`, body JSON contains `"credential_issuer"` field.
+   (Spring Boot startup banner + `Started PidIssuerApplication` in logs is a
+   secondary indicator, not a substitute for this probe.)
+4. **Functional path exercise**
+   Wallet (Android emulator) issuance attempt reaches issuer endpoints; pid-issuer
+   logs show inbound `/credential_offer`, `/par`, `/token`, `/credential` traffic.
+5. **Ledgered proof update**
+   `ops/fork-ledger.json` field `verification_state.verified_locally` set to `true`
+   in the same commit that records the run evidence (curl outputs, log excerpts,
+   wallet test result).
+
+## Next Operator Artifacts To Record (open)
+
+- [ ] env / cert deltas required for Android emulator reachability
+- [ ] signed-tag key configuration (then enforce `required_signatures` on `main`)
+- [ ] CODEOWNERS / push restrictions if operators > 1
 
 ## Divergence Ledger
 

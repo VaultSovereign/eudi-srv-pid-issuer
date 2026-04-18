@@ -31,8 +31,30 @@
     "verified_locally": false
   },
   "policy": {
-    "branch_protection_main": "pending",
+    "branch_protection_main": "active",
+    "main_protection": {
+      "pr_required": true,
+      "force_push": false,
+      "deletion": false,
+      "linear_history": true,
+      "required_signatures": false
+    },
     "signed_tags_configured": false,
     "override_strategy": "docker-compose.override.yaml on operator branch"
+  },
+  "closure_probes_arm64_runtime": {
+    "liveness_container": "docker compose ps pid-issuer | grep -q Up",
+    "liveness_http": {
+      "url": "https://localhost/pid-issuer/actuator/health",
+      "expect_status": 200,
+      "expect_body_contains": "\"status\":\"UP\""
+    },
+    "issuer_functional": {
+      "url": "https://localhost/pid-issuer/.well-known/openid-credential-issuer",
+      "expect_status": 200,
+      "expect_body_contains": "credential_issuer"
+    },
+    "wallet_path_exercise": "android-emulator credential offer flow reaches /credential endpoint with 2xx",
+    "ledger_update": "set verification_state.verified_locally=true in same commit as evidence"
   }
 }
