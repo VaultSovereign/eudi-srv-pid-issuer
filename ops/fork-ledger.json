@@ -1,0 +1,38 @@
+{
+  "repo": "VaultSovereign/eudi-srv-pid-issuer",
+  "upstream_repo": "eu-digital-identity-wallet/eudi-srv-pid-issuer",
+  "fork_point_sha": "028821e4919a0552b744ca7e4711737760689a58",
+  "latest_upstream_tag": "v0.8.0",
+  "mirror_branch": "main",
+  "operator_branch": "witnessops/local-bootstrap",
+  "divergence_from_upstream_main": 0,
+  "local_commits_on_operator_branch": [
+    {
+      "sha": "770f0bf",
+      "summary": "ops: initial fork custody ledger + first run diagnostic"
+    }
+  ],
+  "runtime_state": {
+    "keycloak": "healthy",
+    "haproxy": "up",
+    "pid_issuer": "exited_82"
+  },
+  "failure_attribution": {
+    "layer": "runtime-emulation",
+    "component": "paketo bellsoft-liberica memory-calculator",
+    "issuer_code_executed": false,
+    "platform": "macOS aarch64 / colima vz (no Rosetta) / qemu-x86_64 user-mode"
+  },
+  "verification_state": {
+    "forked": true,
+    "synchronized": true,
+    "boot_attempted": true,
+    "issuer_executed": false,
+    "verified_locally": false
+  },
+  "policy": {
+    "branch_protection_main": "pending",
+    "signed_tags_configured": false,
+    "override_strategy": "docker-compose.override.yaml on operator branch"
+  }
+}

@@ -38,7 +38,19 @@ Host: macOS arm64 / colima (vz, no Rosetta) / Docker 29.2.1
 |---|---|
 | `keycloak` | Up (healthy) — 8080/8443/9000 internal |
 | `haproxy`  | Up — exposes 80/443 |
-| `pid-issuer` | **Exited (82)** at boot |
+| `pid-issuer` | **Exited (82)** at boot — issuer code not executed |
+
+### Verification state (bounded language)
+
+| State | Value |
+|---|---|
+| forked | true |
+| synchronized (zero divergence) | true |
+| boot attempted | true |
+| issuer executed | **false** (runtime died before JVM app start) |
+| verified locally | false |
+
+> Failure is attributed to the emulation/platform path, not to issuer code.
 
 ### Root cause
 
